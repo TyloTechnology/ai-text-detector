@@ -1,0 +1,9 @@
+# Versions observed in the bounded CPU regression run on 2026-11-05.
+# Choose the matching torch wheel/index for the actual WSL NVIDIA driver first.
+# Installing these versions is not proof of CUDA support or full-model GPU fit.
+torch==2.11.0
+transformers==5.20.2
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy==2.3.5
+huggingface-hub==2.3.0

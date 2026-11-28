@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or its published evaluation, please cite it as below."
+title: "Tylo AI text detector (ai-text-detector)"
+abstract: >-
+  A self-hosted, CPU-compatible AI text detector combining the Desklib and
+  Vanguard open detector models with one-dimensional Platt calibration and a
+  reproducible, hash-pinned evaluation pipeline. Document-level only;
+  classifications are statistical estimates, not proof of authorship.
+authors:
+  - name: "Tylo"
+    website: "https://tylo.technology"
+license: Apache-2.0
+repository-code: "https://github.com/TyloTechnology/ai-text-detector"
+url: "https://tylo.technology/detect"
+date-released: 2026-11-28
+keywords:
+  - ai text detection
+  - ai detector
+  - natural language processing
+  - self-hosted
+  - cpu inference
+  - platt calibration
+preferred-citation:
+  type: software
+  authors:
+    - name: "Tylo"
+  title: "Tylo AI text detector (ai-text-detector)"
+  year: 2026
+  url: "https://github.com/TyloTechnology/ai-text-detector"

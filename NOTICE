@@ -1,0 +1,40 @@
+Tylo AI text detector (ai-text-detector)
+Copyright 2026 Tylo (tylo.technology)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use the files in this repository except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+------------------------------------------------------------------------------
+Third-party model weights referenced by this repository (NOTICE — Apache-2.0 §4(d))
+
+This repository references, and its installer downloads, model weights derived
+from the following third-party works:
+
+1. ModernBERT (answerdotai/ModernBERT-large)
+   License: Apache License 2.0
+   Source: https://huggingface.co/answerdotai/ModernBERT-large
+   "ModernBERT is a collaboration between Answer.AI, LightOn, and friends."
+   The ModernBERT distribution includes no NOTICE file; this notice is provided
+   voluntarily to satisfy the spirit of Apache-2.0 §4(d).
+
+2. Vanguard AI-text detector (ShantanuT01/vanguard-ai-text-detector)
+   This work is a MODIFICATION of ModernBERT-large: the base model was
+   fine-tuned for AI-generated text detection by Shantanu Thorat
+   (Team DACTYL, PAN-CLEF 2026). [Apache-2.0 §4(b) changed-files notice.]
+
+3. DeBERTa-v3-large (microsoft/deberta-v3-large)
+   License: MIT, Copyright (c) Microsoft Corporation.
+   Fine-tuned by Desklib as desklib/ai-text-detector-v1.01.
+
+The full Apache License 2.0 text is included in this repository (see LICENSE).
+No trademark or endorsement rights are granted by any upstream party.
+See THIRD_PARTY_NOTICES.md for the complete third-party license texts.

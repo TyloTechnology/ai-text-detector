@@ -1,0 +1,68 @@
+{
+  "classifiers": [
+    "desklib",
+    "vanguard"
+  ],
+  "binoculars": false,
+  "doc": {
+    "features": [
+      "desklib",
+      "vanguard"
+    ],
+    "mean": [
+      -2.6770930795738366,
+      -2.538310759357215
+    ],
+    "scale": [
+      2.11919575639747,
+      7.790647778487348
+    ],
+    "coef": [
+      1.7830213906369046,
+      1.7830213906369046
+    ],
+    "intercept": -4.601928185343407
+  },
+  "window": {
+    "features": [
+      "desklib",
+      "vanguard"
+    ],
+    "mean": [
+      -0.46378436784600907,
+      -4.343831371222093
+    ],
+    "scale": [
+      2.2793338178013305,
+      4.047762023697317
+    ],
+    "coef": [
+      1.0340055648793876,
+      1.0340055648793876
+    ],
+    "intercept": -2.536895333168877
+  },
+  "thresholds": {
+    "ai": 0.725901204941852,
+    "human": 0.5321910219530931
+  },
+  "metadata": {
+    "calibrated_at": "2026-10-27T00:21:49.833685+00:00",
+    "metrics_scope": "Calibration-fit diagnostics; not held-out performance guarantees",
+    "planned_window_documents": 348,
+    "plain_window_documents": 298,
+    "mixed_documents": 50,
+    "feature_sha256": {
+      "desklib.jsonl": "b821695f22cb8700d749c006a1fb3406693fe3d96760c1a5f88df34b1c47863c",
+      "desklib_windows.jsonl": "4f25952402a834863c0da875f396cd725d10eeccf304a6a540b9db52d5bfd4f6",
+      "vanguard.jsonl": "da79a9d012f3dfccd83d9a267002a97ab86613e5ced93aa707bf86a2b31f4a16",
+      "vanguard_windows.jsonl": "1c4806208412816b86165a9b0572ce6b383bb10b128dc2945f8a19797e2f9112"
+    },
+    "calibration_script_sha256": "d3a0298857e364cd7e1ae70f7b86b3e8296b8cc72214fe52f5339a02bb3a0e4d",
+    "input_sha256": {
+      "data/eval.jsonl": "924f3e5a046c0935d7a07a65bd9d5b1860424e22208d172fee2b886cb46c6973",
+      "data/mixed.jsonl": "2a6f549d250fedcc9911982ce0f88c3386e5228a27fe199f0800494368ade895",
+      "data/window_ids.txt": "736a0cfc66e491c1473d7d637cfd89f2f345cc00a525037b3c193569f2c15360"
+    }
+  }
+}

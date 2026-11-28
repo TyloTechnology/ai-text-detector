@@ -1,0 +1,84 @@
+{
+  "calibration": "owenizer_detector/calibration.json",
+  "calibration_sha256": "6ad5c684892d38f1c237c63984a75ec656a56c008539f4218a54122988a3e801",
+  "classifiers": [
+    "desklib",
+    "vanguard"
+  ],
+  "binoculars": false,
+  "cohort": {
+    "document_feature_rows_per_classifier": 936,
+    "eligible_document_fit_rows": 796,
+    "planned_window_documents_per_classifier": 348,
+    "plain_window_documents": 298,
+    "plain_documents_with_scored_windows": 297,
+    "scored_plain_windows": 2611,
+    "mixed_documents": 50
+  },
+  "in_sample_metrics": {
+    "document_auroc": 0.994,
+    "window_auroc": 0.962,
+    "mixed_sentence_auroc": 0.93,
+    "scope": "Fit diagnostics. Mixed examples reuse parent texts from the calibration corpus."
+  },
+  "document_resampling_diagnostics": {
+    "hash_holdout": {
+      "n": 149,
+      "human": 103,
+      "ai": 46,
+      "auroc": 0.9894470240607851,
+      "brier": 0.02332107545317016,
+      "log_loss": 0.0933400754704414,
+      "ai_threshold_fpr": 0.0,
+      "ai_threshold_tpr": 0.9130434782608695,
+      "false_human_rate": 0.08695652173913043,
+      "human_recognition_rate": 1.0,
+      "score_below_0.20_by_label": {
+        "0": 0.941747572815534,
+        "1": 0.043478260869565216
+      }
+    },
+    "leave_one_source_out": {
+      "n": 796,
+      "human": 538,
+      "ai": 258,
+      "auroc": 0.9900507189994525,
+      "brier": 0.032298199264609376,
+      "log_loss": 0.11499987662554138,
+      "ai_threshold_fpr": 0.03345724907063197,
+      "ai_threshold_tpr": 0.9341085271317829,
+      "false_human_rate": 0.05813953488372093,
+      "human_recognition_rate": 0.9628252788104089,
+      "score_below_0.20_by_label": {
+        "0": 0.8754646840148699,
+        "1": 0.023255813953488372
+      }
+    },
+    "scope": "Post hoc document-only diagnostics; not a pristine prospective holdout or a sentence-level guarantee."
+  },
+  "provenance": {
+    "calibrated_at": "2026-10-27T00:21:49.833685+00:00",
+    "metrics_scope": "Calibration-fit diagnostics; not held-out performance guarantees",
+    "planned_window_documents": 348,
+    "plain_window_documents": 298,
+    "mixed_documents": 50,
+    "feature_sha256": {
+      "desklib.jsonl": "b821695f22cb8700d749c006a1fb3406693fe3d96760c1a5f88df34b1c47863c",
+      "desklib_windows.jsonl": "4f25952402a834863c0da875f396cd725d10eeccf304a6a540b9db52d5bfd4f6",
+      "vanguard.jsonl": "da79a9d012f3dfccd83d9a267002a97ab86613e5ced93aa707bf86a2b31f4a16",
+      "vanguard_windows.jsonl": "1c4806208412816b86165a9b0572ce6b383bb10b128dc2945f8a19797e2f9112"
+    },
+    "calibration_script_sha256": "d3a0298857e364cd7e1ae70f7b86b3e8296b8cc72214fe52f5339a02bb3a0e4d",
+    "input_sha256": {
+      "data/eval.jsonl": "924f3e5a046c0935d7a07a65bd9d5b1860424e22208d172fee2b886cb46c6973",
+      "data/mixed.jsonl": "2a6f549d250fedcc9911982ce0f88c3386e5228a27fe199f0800494368ade895",
+      "data/window_ids.txt": "736a0cfc66e491c1473d7d637cfd89f2f345cc00a525037b3c193569f2c15360"
+    }
+  },
+  "limitations": [
+    "Scores are estimates for the provided labels/distribution, not proof of authorship.",
+    "The current heading parser can merge an immediately following prose line when there is no blank separator. Parser changes require checking or regenerating cached window features.",
+    "Rewrite experiments were not added to calibration data.",
+    "No universally guaranteed under-20% rewrite outcome is established."
+  ]
+}

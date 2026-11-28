@@ -28,6 +28,8 @@ jobs:
         run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Install remaining pinned dependencies
         run: pip install -r requirements.txt
+      - name: Install eval extra (pandas, scikit-learn; also validates pyproject)
+        run: pip install ".[eval]"
       - name: Unit tests (offline)
         run: python -m unittest discover tests -v
       - name: CLI help (offline)

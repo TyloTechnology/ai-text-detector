@@ -8,11 +8,21 @@ import unittest
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
+
+try:
+    import pandas  # noqa: F401
+    import sklearn  # noqa: F401
+    _HAS_EVAL_DEPS = True
+except ImportError:
+    _HAS_EVAL_DEPS = False
+
 spec = importlib.util.spec_from_file_location("calibrate", ROOT / "scripts/calibrate.py")
 calibrate = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(calibrate)
+if _HAS_EVAL_DEPS:
+    spec.loader.exec_module(calibrate)
 
 
+@unittest.skipUnless(_HAS_EVAL_DEPS, "requires the [eval] extra (pandas, scikit-learn)")
 class CalibrationInputTests(unittest.TestCase):
     def test_duplicate_ids_and_nonfinite_or_boolean_logits_are_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -7,3 +7,8 @@ reports/gutenberg-human-500-20261104/
 *.log
 .env
 .DS_Store
+
+# packaging artifacts
+build/
+dist/
+*.egg-info/

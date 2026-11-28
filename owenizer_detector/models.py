@@ -33,9 +33,12 @@ if DEVICE.type == "cuda":
 
 CLASSIFIERS = {
     # ModernBERT-large, 2026, trained on DACTYL 2.0 + LLMTrace + MAGA-Bench. Single sigmoid logit.
-    "vanguard": {"repo": "ShantanuT01/vanguard-ai-text-detector", "kind": "single_logit", "max_len": 1024},
+    # Revision is pinned to the exact weights the published calibration was produced with.
+    "vanguard": {"repo": "ShantanuT01/vanguard-ai-text-detector", "revision": "823061be63b90f2b42f64ac1e1f82772e872533b", "kind": "single_logit", "max_len": 1024},
     # DeBERTa-v3-large fine-tuned on RAID. Mean pooling + linear head, single sigmoid logit.
-    "desklib": {"repo": "desklib/ai-text-detector-v1.01", "kind": "desklib", "max_len": 768},
+    # Revision is pinned to the exact weights the published calibration was produced with.
+    "desklib": {"repo": "desklib/ai-text-detector-v1.01", "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7", "kind": "desklib", "max_len": 768},
+    # Not part of the calibrated ensemble and not revision-pinned; pin before using for any published result.
     "desklib_academic": {"repo": "desklib/ai-text-detector-academic-v1.01", "kind": "desklib", "max_len": 768},
     # RoBERTa-base trained on RAID with hard-negative mining. Two-class softmax.
     "tmr": {"repo": "Oxidane/tmr-ai-text-detector", "kind": "two_class", "max_len": 512},
@@ -69,11 +72,12 @@ class Classifier:
         spec = CLASSIFIERS[name]
         self.name, self.kind, self.max_len = name, spec["kind"], spec["max_len"]
         self.device = DEVICE
-        self.tokenizer = AutoTokenizer.from_pretrained(spec["repo"])
+        revision = spec.get("revision")
+        self.tokenizer = AutoTokenizer.from_pretrained(spec["repo"], revision=revision)
         if self.kind == "desklib":
-            self.model = DesklibModel.from_pretrained(spec["repo"], dtype=dtype)
+            self.model = DesklibModel.from_pretrained(spec["repo"], revision=revision, dtype=dtype)
         else:
-            self.model = AutoModelForSequenceClassification.from_pretrained(spec["repo"], dtype=dtype)
+            self.model = AutoModelForSequenceClassification.from_pretrained(spec["repo"], revision=revision, dtype=dtype)
         self.model.to(self.device).eval()
 
     def _chunks(self, text: str) -> list[tuple[str, int]]:

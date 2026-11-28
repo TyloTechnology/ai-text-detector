@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tylo-detector"
+version = "0.1.0"
+description = "Self-hosted, CPU-compatible AI text detector: a Desklib + Vanguard ensemble with Platt calibration"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "Apache-2.0"}
+authors = [{name = "Tylo", email = "opensource@tylo.technology"}]
+keywords = ["ai-text-detection", "ai-detector", "nlp", "self-hosted", "cpu-inference"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+  "torch==2.11.0",
+  "transformers==5.20.2",
+  "tokenizers==0.23.3",
+  "safetensors==0.8.0",
+  "numpy==2.3.5",
+  "huggingface-hub==2.3.0",
+]
+
+[project.optional-dependencies]
+# Extra used by the evaluation/calibration scripts (scripts/*.py), not by scoring.
+eval = ["pandas>=2.2", "scikit-learn>=1.5"]
+
+[project.urls]
+Homepage = "https://tylo.technology"
+Demo = "https://tylo.technology/detect"
+Repository = "https://github.com/TyloTechnology/ai-text-detector"
+Issues = "https://github.com/TyloTechnology/ai-text-detector/issues"
+
+[project.scripts]
+tylo-detect = "owenizer_detect:main"
+
+[tool.setuptools]
+py-modules = ["owenizer_detect"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["owenizer_detector*"]
+
+[tool.setuptools.package-data]
+owenizer_detector = ["calibration.json"]

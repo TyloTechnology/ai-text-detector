@@ -21,7 +21,7 @@ never saw during calibration:
 | AI documents flagged | 42 of 46 (91.3% true positives) |
 | Human documents flagged | 0 of 103 (in this sample) |
 | Held-out AUROC | 0.989 |
-| Leave-one-source-out false positives | 3.35% of documents (8.5% on the hardest held-out student source; 18 of 538 human documents flagged) |
+| Leave-one-source-out false positives | 3.35% of documents, pooled (8.5% on the hardest held-out student source: 17 of 200 documents; 18 of 538 human documents overall) |
 | In-sample fit | document AUROC 0.994, window AUROC 0.962 |
 
 A sample is not a population guarantee, and 0 of 103 does not mean the false-positive rate is

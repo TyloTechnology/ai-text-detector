@@ -29,7 +29,8 @@ From `reports/calibration-report.json`. Document-level only.
   (91.3% true-positive rate) and 0/103 human documents falsely flagged.
 - **Leave-one-source-out** (n = 796: 538 human, 258 AI): AUROC 0.990;
   pooled document false-positive rate 3.35% (18/538); true-positive rate
-  93.4%. The hardest held-out student source reached 8.5% false positives.
+  93.4%. The hardest held-out student source reached 8.5% false positives
+  (17 of 200 documents).
 - **In-sample fit diagnostics** (not held out): document AUROC 0.994,
   window AUROC 0.962, mixed-sentence AUROC 0.930.
 

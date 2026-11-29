@@ -1,4 +1,4 @@
-"""Owenizer detector model wrappers: pretrained AI-text classifiers and a zero-shot Binoculars scorer."""
+"""Tylo detector model wrappers: pretrained AI-text classifiers and a zero-shot Binoculars scorer."""
 import math
 import os
 import re
@@ -7,15 +7,15 @@ import torch
 import torch.nn as nn
 from transformers import AutoConfig, AutoModel, AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer, PreTrainedModel
 
-torch.set_num_threads(int(os.environ.get("OWENIZER_DETECTOR_THREADS", max(1, (os.cpu_count() or 2) // 2))))
+torch.set_num_threads(int(os.environ.get("TYLO_DETECTOR_THREADS", max(1, (os.cpu_count() or 2) // 2))))
 
 
 def classifier_device(value=None):
     """Explicit placement only: a requested CUDA device must never fall back to CPU."""
-    raw = os.environ.get("OWENIZER_DETECTOR_DEVICE", "cpu") if value is None else value
+    raw = os.environ.get("TYLO_DETECTOR_DEVICE", "cpu") if value is None else value
     raw = raw.strip().lower()
     if raw != "cpu" and not re.fullmatch(r"cuda(?::[0-9]+)?", raw):
-        raise ValueError("OWENIZER_DETECTOR_DEVICE must be cpu, cuda or cuda:N")
+        raise ValueError("TYLO_DETECTOR_DEVICE must be cpu, cuda or cuda:N")
     device = torch.device(raw)
     if device.type == "cuda":
         if not torch.cuda.is_available():

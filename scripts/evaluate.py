@@ -1,7 +1,7 @@
-"""Compare Owenizer detector components and ensembles on data/eval.jsonl with leave-one-source-out validation.
+"""Compare Tylo detector components and ensembles on data/eval.jsonl with leave-one-source-out validation.
 
 Holding out a whole source (a generator, or a kind of human writing) and training on the rest
-asks the question that matters: how does the Owenizer detector do on text unlike anything it was tuned on?
+asks the question that matters: how does the Tylo detector do on text unlike anything it was tuned on?
 """
 import argparse
 import json
@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from owenizer_detector.style import style_features  # noqa: E402
+from tylo_detector.style import style_features  # noqa: E402
 
 CLASSIFIERS = ["vanguard", "desklib", "desklib_academic", "tmr"]
 ZERO_SHOT = ["binoculars", "fastdetect", "logppl"]

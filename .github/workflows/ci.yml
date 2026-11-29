@@ -17,7 +17,7 @@ jobs:
       # The unit suite must pass with no model downloads and no network.
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
-      OWENIZER_DETECTOR_THREADS: "2"
+      TYLO_DETECTOR_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +33,7 @@ jobs:
       - name: Unit tests (offline)
         run: python -m unittest discover tests -v
       - name: CLI help (offline)
-        run: python owenizer_detect.py --help
+        run: python tylo_detect.py --help
 
   package:
     name: package build
@@ -50,7 +50,7 @@ jobs:
       - name: Install wheel without dependencies and check contents
         run: |
           pip install --no-deps dist/*.whl
-          python -c "from pathlib import Path; import owenizer_detector as m; assert (Path(m.__file__).parent / 'calibration.json').is_file(), 'calibration.json missing from wheel'; print('wheel ok: package + calibration.json present')"
+          python -c "from pathlib import Path; import tylo_detector as m; assert (Path(m.__file__).parent / 'calibration.json').is_file(), 'calibration.json missing from wheel'; print('wheel ok: package + calibration.json present')"
       - uses: actions/upload-artifact@v4
         with:
           name: dist

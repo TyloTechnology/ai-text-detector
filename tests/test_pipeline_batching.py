@@ -12,14 +12,14 @@ from unittest.mock import patch
 
 # Works both under detector/tests and while reviewing this proposed test file.
 for parent in Path(__file__).resolve().parents:
-    candidates = (parent, parent / 'owenizer-detector')
-    detector_root = next((p for p in candidates if (p / 'owenizer_detector/pipeline.py').is_file()), None)
+    candidates = (parent, parent / 'ai-text-detector')
+    detector_root = next((p for p in candidates if (p / 'tylo_detector/pipeline.py').is_file()), None)
     if detector_root is not None:
         break
 else:
     raise RuntimeError('Cannot locate detector package')
 sys.path.insert(0, str(detector_root))
-from owenizer_detector import pipeline
+from tylo_detector import pipeline
 
 
 class FakeClassifier:
@@ -36,12 +36,12 @@ class FakeClassifier:
 
 def detector_with_transformed_detect(transform):
     """Derive a batching-only oracle/mutation, preserving current calibration logic."""
-    tree = ast.parse(textwrap.dedent(inspect.getsource(pipeline.OwenizerDetector.detect)))
+    tree = ast.parse(textwrap.dedent(inspect.getsource(pipeline.TyloDetector.detect)))
     tree = transform.visit(tree)
     ast.fix_missing_locations(tree)
     namespace = dict(vars(pipeline))
     exec(compile(tree, '<batching-test-variant>', 'exec'), namespace)
-    return type('DetectorVariant', (pipeline.OwenizerDetector,), {'detect': namespace['detect']})
+    return type('DetectorVariant', (pipeline.TyloDetector,), {'detect': namespace['detect']})
 
 
 class CombinedBatchOracle(ast.NodeTransformer):
@@ -66,16 +66,16 @@ class OmitLocalRelease(ast.NodeTransformer):
 
 class PipelineBatchingTests(unittest.TestCase):
     def setUp(self):
-        self.fake_models = types.ModuleType('owenizer_detector.models')
+        self.fake_models = types.ModuleType('tylo_detector.models')
         self.fake_models.Classifier = FakeClassifier
         self.fake_models.Binoculars = FakeClassifier
         self.fake_models.span_features = lambda *args: None
-        self.model_patch = patch.dict(sys.modules, {'owenizer_detector.models': self.fake_models})
+        self.model_patch = patch.dict(sys.modules, {'tylo_detector.models': self.fake_models})
         self.model_patch.start()
         self.addCleanup(self.model_patch.stop)
 
     def check_scoring(self, text):
-        candidate = pipeline.OwenizerDetector(keep_loaded=True)
+        candidate = pipeline.TyloDetector(keep_loaded=True)
         oracle = detector_with_transformed_detect(CombinedBatchOracle())(keep_loaded=True)
         self.assertEqual(candidate.detect(text).to_dict(), oracle.detect(text).to_dict())
         for name in candidate.cal['classifiers']:
@@ -101,7 +101,7 @@ class PipelineBatchingTests(unittest.TestCase):
     def test_unicode_abbreviations_and_paragraphs(self):
         self.check_scoring('Dr. Stone used 3.5 units in the first experiment. “These are useful results,” she said.\n\nA later experiment used different inputs and yielded comparable results.')
 
-    def check_lifetime(self, keep_loaded, detector_type=pipeline.OwenizerDetector):
+    def check_lifetime(self, keep_loaded, detector_type=pipeline.TyloDetector):
         references, events = {}, []
         outer = self
         class LifetimeClassifier(FakeClassifier):

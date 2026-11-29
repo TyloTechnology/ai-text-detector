@@ -11,8 +11,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from owenizer_detector.pipeline import OwenizerDetector  # noqa: E402
+from tylo_detector.pipeline import TyloDetector  # noqa: E402
 
 text = Path(__file__).with_name("sample-essay.txt").read_text(encoding="utf-8")
-result = OwenizerDetector().detect(text)
+result = TyloDetector().detect(text)
 print(json.dumps(result.to_dict(), indent=2))

@@ -7,9 +7,9 @@ import os
 import sys
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--device', default=os.environ.get('OWENIZER_DETECTOR_DEVICE', 'cpu'))
+parser.add_argument('--device', default=os.environ.get('TYLO_DETECTOR_DEVICE', 'cpu'))
 args = parser.parse_args()
-os.environ['OWENIZER_DETECTOR_DEVICE'] = args.device
+os.environ['TYLO_DETECTOR_DEVICE'] = args.device
 os.environ.setdefault('HF_HUB_OFFLINE', '1')
 os.environ.setdefault('TRANSFORMERS_OFFLINE', '1')
 report = {'scope': 'tensor_runtime_only', 'requested_device': args.device, 'ready': False,
@@ -17,7 +17,7 @@ report = {'scope': 'tensor_runtime_only', 'requested_device': args.device, 'read
 try:
     import torch
     report.update(torch=torch.__version__, python=sys.version.split()[0], cuda_runtime=torch.version.cuda, cuda_available=torch.cuda.is_available())
-    from owenizer_detector.models import DEVICE
+    from tylo_detector.models import DEVICE
     report.update(device=str(DEVICE), torch=torch.__version__, transformers=importlib.metadata.version('transformers'),
                   cuda_runtime=torch.version.cuda, cuda_available=torch.cuda.is_available())
     value = torch.ones(8, device=DEVICE).sum().item()

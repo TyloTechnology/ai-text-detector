@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from owenizer_detector.models import CLASSIFIERS, Binoculars, Classifier, span_features  # noqa: E402
-from owenizer_detector.text import is_prose, split_sentences, windows  # noqa: E402
+from tylo_detector.models import CLASSIFIERS, Binoculars, Classifier, span_features  # noqa: E402
+from tylo_detector.text import is_prose, split_sentences, windows  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("component")

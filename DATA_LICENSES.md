@@ -2,7 +2,7 @@
 
 The evaluation corpora used to calibrate and measure this detector are
 **not redistributed in this repository**. The committed calibration metadata
-(`owenizer_detector/calibration.json`, `reports/calibration-report.json`) pins
+(`tylo_detector/calibration.json`, `reports/calibration-report.json`) pins
 the exact input hashes so third parties with access to the same corpora can
 reproduce the fit. This file documents the datasets involved for transparency.
 

@@ -19,7 +19,7 @@
 - **No evaluation data is committed.** The `data/` directory (which includes
   student writing) is gitignored by policy and must never be committed or
   force-added. Only aggregate metrics and provenance hashes ship in
-  `reports/` and `owenizer_detector/calibration.json`.
+  `reports/` and `tylo_detector/calibration.json`.
 - The streaming scorer emits only error *types* on model failures
   (`score_stream.py`), never model exception text, so input text cannot leak
   through error messages.

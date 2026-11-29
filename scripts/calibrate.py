@@ -1,4 +1,4 @@
-"""Fit the Owenizer detector's calibration (owenizer_detector/calibration.json) and report accuracy.
+"""Fit the Tylo detector's calibration (tylo_detector/calibration.json) and report accuracy.
 
 Document score: the average of the Desklib and Vanguard logits, each standardized against
 pre-ChatGPT human writing, mapped to a probability with Platt scaling. Leave-one-source-out
@@ -26,7 +26,7 @@ from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from owenizer_detector.text import is_prose, split_sentences, windows  # noqa: E402
+from tylo_detector.text import is_prose, split_sentences, windows  # noqa: E402
 
 COMPONENTS = ["desklib", "vanguard"]
 CLEAN_HUMAN = ["persuade_student", "pmc_nonanglophone", "wikipedia_pre2022"]
@@ -97,7 +97,7 @@ def sigmoid(x):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--features", type=Path, default=FEATS, help="complete feature directory; permits an isolated calibration run")
-    ap.add_argument("--output", type=Path, default=ROOT / "owenizer_detector/calibration.json")
+    ap.add_argument("--output", type=Path, default=ROOT / "tylo_detector/calibration.json")
     args = ap.parse_args(argv)
     eval_rows = {r["id"]: r for r in jl(ROOT / "data" / "eval.jsonl")}
     mixed = {r["id"]: r for r in jl(ROOT / "data" / "mixed.jsonl")}

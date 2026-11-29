@@ -44,14 +44,14 @@ Repository = "https://github.com/TyloTechnology/ai-text-detector"
 Issues = "https://github.com/TyloTechnology/ai-text-detector/issues"
 
 [project.scripts]
-tylo-detect = "owenizer_detect:main"
+tylo-detect = "tylo_detect:main"
 
 [tool.setuptools]
-py-modules = ["owenizer_detect"]
+py-modules = ["tylo_detect"]
 include-package-data = true
 
 [tool.setuptools.packages.find]
-include = ["owenizer_detector*"]
+include = ["tylo_detector*"]
 
 [tool.setuptools.package-data]
-owenizer_detector = ["calibration.json"]
+tylo_detector = ["calibration.json"]

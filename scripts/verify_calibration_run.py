@@ -16,7 +16,7 @@ spec.loader.exec_module(calibrate)
 def verify(run, partial=False):
     manifest = json.loads((run / "manifest.json").read_text())
     for relative in ("data/eval.jsonl", "data/mixed.jsonl", "data/window_ids.txt",
-                     "owenizer_detector/models.py", "owenizer_detector/text.py"):
+                     "tylo_detector/models.py", "tylo_detector/text.py"):
         actual = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
         if actual != manifest["source_files"][relative]["sha256"]:
             raise ValueError(f"An extraction input changed during the run: {relative}")

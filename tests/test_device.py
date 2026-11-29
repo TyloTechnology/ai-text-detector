@@ -2,9 +2,9 @@
 import os
 from unittest import TestCase, mock, skipUnless
 
-os.environ.setdefault('OWENIZER_DETECTOR_DEVICE', 'cpu')
+os.environ.setdefault('TYLO_DETECTOR_DEVICE', 'cpu')
 import torch
-from owenizer_detector import models
+from tylo_detector import models
 
 
 class DeviceTests(TestCase):

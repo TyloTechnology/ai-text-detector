@@ -15,9 +15,7 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m unittest discover te
 ```
 
 The test suite is unit-level and runs fully offline (CI enforces
-`HF_HUB_OFFLINE=1`). The weight-identity tests skip themselves when the
-private owenize evaluation helper is not present, so a standalone clone
-passes without any sibling repository.
+`HF_HUB_OFFLINE=1`), so a standalone clone passes without any sibling repository.
 
 ## Style
 
@@ -42,7 +40,7 @@ passes without any sibling repository.
 
 ## Calibration and model changes
 
-- Model weights are pinned to revisions in `owenizer_detector/models.py` and
+- Model weights are pinned to revisions in `tylo_detector/models.py` and
   checksum-verified by `scripts/fetch_models.py`. A change to any pin, or to
   the pipeline code, changes the detector's identity: it must be validated
   and adopted explicitly (re-run the evaluation, record the new hashes and

@@ -17,7 +17,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
-os.environ.setdefault("OWENIZER_DETECTOR_THREADS", "4")
+os.environ.setdefault("TYLO_DETECTOR_THREADS", "4")
 
 
 def request_text(request):
@@ -59,8 +59,8 @@ def serve(lines, output, detector_factory=None):
         try:
             if detector is None:
                 if detector_factory is None:
-                    from owenizer_detector.pipeline import OwenizerDetector
-                    detector_factory = OwenizerDetector
+                    from tylo_detector.pipeline import TyloDetector
+                    detector_factory = TyloDetector
                 detector = detector_factory(keep_loaded=True)
             result = detector.detect(text).to_dict()
             json.dumps(result, allow_nan=False)

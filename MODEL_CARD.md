@@ -14,7 +14,7 @@ See also the full evaluation record in `reports/calibration-report.json`.
 
 - Combination: standardized per-classifier logits are averaged, then mapped to
   a document probability by one-dimensional Platt scaling
-  (`owenizer_detector/calibration.json`, fitted 2026-10-27).
+  (`tylo_detector/calibration.json`, fitted 2026-10-27).
 - Input: document text. Output: `Human-written` / `AI-generated` / `Mixed`
   verdict, a document probability, and per-sentence probabilities used for
   revision highlights.

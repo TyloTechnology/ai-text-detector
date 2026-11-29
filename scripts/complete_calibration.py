@@ -52,7 +52,7 @@ def complete(run, publish=False):
             expected = manifest["source_files"][destination.name]["sha256"]
             if hashlib.sha256(destination.read_bytes()).hexdigest() != expected:
                 raise ValueError(f"Canonical cache changed concurrently: {destination.name}; inspect before publishing")
-        destinations.append((calibration, ROOT / "owenizer_detector/calibration.json"))
+        destinations.append((calibration, ROOT / "tylo_detector/calibration.json"))
         backup = run / "previous"
         for source, destination in destinations:
             if destination.exists():
@@ -60,7 +60,7 @@ def complete(run, publish=False):
                 old.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(destination, old)
             atomic_bytes(destination, source.read_bytes())
-        result.update(status="published", calibration=str(ROOT / "owenizer_detector/calibration.json"))
+        result.update(status="published", calibration=str(ROOT / "tylo_detector/calibration.json"))
     (run / "completion.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 

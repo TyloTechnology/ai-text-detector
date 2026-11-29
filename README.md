@@ -29,7 +29,7 @@ pip install -r requirements.txt
 # then everything runs offline:
 python scripts/fetch_models.py
 
-python owenizer_detect.py --json /absolute/path/essay.txt
+python tylo_detect.py --json /absolute/path/essay.txt
 # Omit --json for the highlighted terminal report. --text and stdin also work.
 ```
 
@@ -44,7 +44,7 @@ tylo-detect --json essay.txt
 
 - **Calibrated ensemble** — Desklib + Vanguard classifier signals are
   averaged and mapped to a probability with balanced one-dimensional Platt
-  scaling (`owenizer_detector/calibration.json`).
+  scaling (`tylo_detector/calibration.json`).
 - **Document verdict + sentence highlights** — one `Human-written` /
   `AI-generated` / `Mixed` verdict, a document probability, and per-sentence
   probabilities for revision highlighting.
@@ -102,11 +102,11 @@ The calibration corpus contained 348 planned window documents per classifier
 ## CLI usage
 
 ```bash
-python owenizer_detect.py essay.txt            # highlighted terminal report
-python owenizer_detect.py --json essay.txt     # machine-readable JSON
-python owenizer_detect.py --text "Exact prose" # inline text
-cat essay.txt | python owenizer_detect.py      # stdin
-python owenizer_detect.py --no-color essay.txt # plain output for logs
+python tylo_detect.py essay.txt            # highlighted terminal report
+python tylo_detect.py --json essay.txt     # machine-readable JSON
+python tylo_detect.py --text "Exact prose" # inline text
+cat essay.txt | python tylo_detect.py      # stdin
+python tylo_detect.py --no-color essay.txt # plain output for logs
 ```
 
 The JSON output carries the unrounded document probability, the verdict with
@@ -117,9 +117,9 @@ percentages (99.6% displays as 100%).
 ## Python integration
 
 ```python
-from owenizer_detector.pipeline import OwenizerDetector
+from tylo_detector.pipeline import TyloDetector
 
-result = OwenizerDetector().detect(text)
+result = TyloDetector().detect(text)
 result.ai_probability   # calibrated document probability
 result.verdict          # "Human-written" | "AI-generated" | "Mixed"
 for sentence in result.sentences:
@@ -160,8 +160,8 @@ see [DATA_LICENSES.md](DATA_LICENSES.md).
   operationally; not re-measured in this repository).
 - **Disk:** about 3.3 GB for the two model weights, fetched once by
   `scripts/fetch_models.py`.
-- **Compute:** CPU by default; set `OWENIZER_DETECTOR_THREADS` to control
-  parallelism. Optional CUDA (`OWENIZER_DETECTOR_DEVICE=cuda`) is supported
+- **Compute:** CPU by default; set `TYLO_DETECTOR_THREADS` to control
+  parallelism. Optional CUDA (`TYLO_DETECTOR_DEVICE=cuda`) is supported
   for the classifier ensemble but has not been GPU-benchmarked.
 
 ## Privacy and responsible use

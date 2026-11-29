@@ -43,7 +43,7 @@ AI and human sources is not proven absent (acknowledged limitation).
 
 The evaluation data itself (including student writing) is **not
 redistributed** — see `DATA_LICENSES.md`. The committed
-`owenizer_detector/calibration.json` pins SHA-256 hashes of the inputs and
+`tylo_detector/calibration.json` pins SHA-256 hashes of the inputs and
 features, so anyone with access to the same corpora can verify a
 reproduction.
 
@@ -57,7 +57,7 @@ Two classifiers produce one raw logit per document (higher = more AI-like):
   DACTYL 2.0 + LLMTrace + MAGA-Bench), revision
   `823061be63b90f2b42f64ac1e1f82772e872533b`.
 
-Both revisions are pinned in `owenizer_detector/models.py` and verified by
+Both revisions are pinned in `tylo_detector/models.py` and verified by
 `scripts/fetch_models.py`. Long documents are split into token chunks within
 each model's window and the chunk logits are length-weighted-averaged.
 Binoculars features exist in the calibration artifacts but are **not** part
@@ -79,7 +79,7 @@ of the final score (`"binoculars": false`).
 
 Deployed values (fit on all 796 documents): `t_ai = 0.725901204941852`,
 `t_human = 0.5321910219530931`; Platt parameters are stored in
-`owenizer_detector/calibration.json`. In-sample document AUROC = 0.9939
+`tylo_detector/calibration.json`. In-sample document AUROC = 0.9939
 (published as 0.994). Calibrated probabilities are fit diagnostics over this
 labeled distribution — they do not by themselves establish real-world
 probability calibration.
@@ -152,7 +152,7 @@ convention.
   short sentences carry little evidence on their own.
 - **Not production-verdict rates.** The production pipeline adds two
   sentence-window gates on top of the document probability (see
-  `owenizer_detector/pipeline.py`): "AI-generated" additionally requires the
+  `tylo_detector/pipeline.py`): "AI-generated" additionally requires the
   share of scored sentence-window words below p=0.2 to be under 25%, and
   "Human-written" additionally requires the share ≥ 0.8 to be under 25%.
   Those production verdicts are not benchmarked on this corpus.
@@ -175,7 +175,7 @@ scripts/complete_calibration.py RUN --publish   # verify → fit → publish
 
 Reproduction requires the original corpora (TextSight 2026, PERSUADE 2.0,
 Beemo), which are **not redistributed here**; acquisition notes and licenses
-are in `DATA_LICENSES.md`. The committed `owenizer_detector/calibration.json`
+are in `DATA_LICENSES.md`. The committed `tylo_detector/calibration.json`
 pins the input/feature SHA-256 hashes against which any third-party
 reproduction can be checked. An independent reimplementation of the holdout
 and LOSO resampling (pure NumPy/pandas/sklearn, no model inference) is

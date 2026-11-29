@@ -1,4 +1,4 @@
-"""Owenizer detector sentence splitting and windowing, with character offsets kept for highlighting."""
+"""Tylo detector sentence splitting and windowing, with character offsets kept for highlighting."""
 import re
 from dataclasses import dataclass
 

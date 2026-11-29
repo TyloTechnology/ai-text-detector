@@ -7,4 +7,4 @@ cd "$(dirname "$0")/.."
 if [[ "${HF_HUB_OFFLINE:-}" != "1" ]]; then
   python scripts/fetch_models.py
 fi
-python owenizer_detect.py --json examples/sample-essay.txt
+python tylo_detect.py --json examples/sample-essay.txt

@@ -1,5 +1,5 @@
 {
-  "calibration": "owenizer_detector/calibration.json",
+  "calibration": "tylo_detector/calibration.json",
   "calibration_sha256": "6ad5c684892d38f1c237c63984a75ec656a56c008539f4218a54122988a3e801",
   "classifiers": [
     "desklib",

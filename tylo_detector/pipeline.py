@@ -1,4 +1,4 @@
-"""Owenizer detector pipeline: document-level AI probability plus per-sentence probabilities."""
+"""Tylo detector pipeline: document-level AI probability plus per-sentence probabilities."""
 import gc
 import json
 import math
@@ -47,7 +47,7 @@ class Result:
         return d
 
 
-class OwenizerDetector:
+class TyloDetector:
     def __init__(self, calibration: Path = CALIBRATION, keep_loaded: bool = False):
         self.cal = json.loads(Path(calibration).read_text())
         self.keep_loaded = keep_loaded

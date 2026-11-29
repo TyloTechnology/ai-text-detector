@@ -1,4 +1,4 @@
-"""Owenizer detector stylometric signals. These explain a score; the trained models do most of the detecting."""
+"""Tylo detector stylometric signals. These explain a score; the trained models do most of the detecting."""
 import math
 import re
 import statistics

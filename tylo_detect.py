@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Owenizer detector: estimate how likely a text is AI-generated and show which sentences read as AI.
+"""Tylo detector: estimate how likely a text is AI-generated and show which sentences read as AI.
 
-  ./owenizer_detect.py essay.txt
-  pbpaste | ./owenizer_detect.py
-  ./owenizer_detect.py --json essay.txt
+  ./tylo_detect.py essay.txt
+  pbpaste | ./tylo_detect.py
+  ./tylo_detect.py --json essay.txt
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from owenizer_detector.pipeline import OwenizerDetector  # noqa: E402
+from tylo_detector.pipeline import TyloDetector  # noqa: E402
 
 RESET, BOLD, DIM = "\033[0m", "\033[1m", "\033[2m"
 HIGH, MED, LOW = "\033[48;5;217m\033[30m", "\033[48;5;229m\033[30m", ""
@@ -33,7 +33,7 @@ def render(text, result, color=True):
     c = (lambda code: code) if color else (lambda code: "")
     p = result.ai_probability
     lines = []
-    lines.append(f"{c(BOLD)}Owenizer detector{c(RESET)}")
+    lines.append(f"{c(BOLD)}Tylo detector{c(RESET)}")
     lines.append(f"{c(BOLD)}AI probability: {p:.0%}{c(RESET)}   verdict: {c(BOLD)}{result.verdict}{c(RESET)} ({result.confidence} confidence)")
     lines.append(f"Sentences that read as AI: {result.ai_share:.0%} of {result.words} words")
     for w in result.warnings:
@@ -92,7 +92,7 @@ def main(argv=None):
     if not text.strip():
         ap.error("no text given")
 
-    result = OwenizerDetector().detect(text)
+    result = TyloDetector().detect(text)
     if args.json:
         print(json.dumps(result.to_dict(), indent=2))
     else:

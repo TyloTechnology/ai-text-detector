@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the two pinned model revisions and verify their weight checksums.
 
-The calibrated ensemble is defined in owenizer_detector/models.py; the revision
+The calibrated ensemble is defined in tylo_detector/models.py; the revision
 pins there must match this table. Each weight file is checked for exact size and
 SHA-256 (the Hugging Face LFS checksum of the safetensors at that revision).
 
